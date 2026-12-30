@@ -58,7 +58,7 @@ npm install /绝对路径/koishi-plugin-adapter-wechat-clawbot-0.1.0.tgz
 plugins:
   server:
     port: 5140
-    selfUrl: http://127.0.0.1:5140
+    selfUrl: http://localhost:5140
 
   server-temp: {}
 
@@ -77,8 +77,8 @@ plugins:
 
 扫码登录前必须在 **server** 配置中设置 `selfUrl`，不是只在 `server-temp` 中设置：
 
-- 仅本机测试：`http://127.0.0.1:5140`。
-- 从另一台电脑或手机打开登录页：使用那台设备可访问的局域网地址或公网地址，例如 `http://192.168.1.10:5140` 或 `https://koishi.example.com`。
+- 仅本机测试：`http://localhost:5140`。
+- 从另一台电脑或手机打开登录页：使用那台设备可访问的局域网地址或公网地址，例如 `http://<局域网IP>:5140` 或 `https://koishi.example.com`。
 - 公网部署应使用 HTTPS，并妥善设置管理员密码。
 - 修改后重载 `server`；如果页面仍使用旧地址，再重载本适配器。
 
