@@ -1,0 +1,117 @@
+{
+  "name": "koishi-plugin-adapter-wechat-clawbot",
+  "version": "0.1.0",
+  "description": "个人微信 ClawBot（iLink Bot API）适配器 for Koishi",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "whaleforce",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/whaleforce/koishi-plugin-adapter-wechat-clawbot.git"
+  },
+  "homepage": "https://github.com/whaleforce/koishi-plugin-adapter-wechat-clawbot#readme",
+  "bugs": {
+    "url": "https://github.com/whaleforce/koishi-plugin-adapter-wechat-clawbot/issues"
+  },
+  "type": "module",
+  "main": "lib/index.cjs",
+  "module": "lib/index.mjs",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./lib/index.d.ts",
+        "default": "./lib/index.mjs"
+      },
+      "require": {
+        "types": "./lib/index.d.cts",
+        "default": "./lib/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "dist",
+    "src",
+    "client",
+    "assets",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "keywords": [
+    "koishi",
+    "plugin",
+    "adapter",
+    "wechat",
+    "weixin",
+    "clawbot",
+    "ilink"
+  ],
+  "koishi": {
+    "description": {
+      "zh": "个人微信 ClawBot（iLink Bot API）适配器，仅私聊",
+      "en": "Personal WeChat ClawBot (iLink Bot API) adapter, private chats only"
+    },
+    "category": "adapter",
+    "service": {
+      "implements": [
+        "adapter"
+      ],
+      "required": [
+        "http",
+        "database",
+        "server",
+        "server.temp",
+        "auth"
+      ],
+      "optional": [
+        "console"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "npm run clean && npm run build:js && npm run build:js:cjs && npm run build:dts && npm run build:client",
+    "clean": "node -e \"const fs=require('node:fs'),p=require('node:path').resolve('lib'); if(require('./package.json').name!=='koishi-plugin-adapter-wechat-clawbot') throw new Error('unexpected package'); fs.rmSync(p,{recursive:true,force:true})\"",
+    "build:js": "esbuild src/index.ts --bundle --platform=node --format=esm --outfile=lib/index.mjs --external:koishi --external:@koishijs/core --external:@satorijs/core --external:@satorijs/element --external:schemastery --external:silk-wasm",
+    "build:js:cjs": "esbuild src/index.ts --bundle --platform=node --format=cjs --outfile=lib/index.cjs --external:koishi --external:@koishijs/core --external:@satorijs/core --external:@satorijs/element --external:schemastery --external:silk-wasm --log-override:empty-import-meta=silent",
+    "build:dts": "tsc -p tsconfig.json && node -e \"require('node:fs').copyFileSync('lib/index.d.ts','lib/index.d.cts')\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "esbuild tests/core.spec.ts --bundle --platform=node --format=cjs --outfile=tests/.tmp-core.cjs --external:koishi --external:@koishijs/core --external:@satorijs/core --external:@satorijs/element --external:silk-wasm --log-override:empty-import-meta=silent && node tests/.tmp-core.cjs && node -e \"require('node:fs').rmSync('tests/.tmp-core.cjs',{force:true})\"",
+    "build:client": "esbuild client/index.ts --bundle --platform=browser --format=esm --outfile=dist/index.js --external:@koishijs/client --external:vue"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "peerDependencies": {
+    "@koishijs/plugin-console": "^5.30.4",
+    "koishi": "^4.18.11"
+  },
+  "peerDependenciesMeta": {
+    "@koishijs/plugin-console": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "file-type": "^21.3.2",
+    "json-bigint": "^1.0.0",
+    "qrcode": "^1.5.4",
+    "silk-wasm": "^3.7.1"
+  },
+  "devDependencies": {
+    "@koishijs/client": "^5.30.4",
+    "@koishijs/core": "^4.18.11",
+    "@satorijs/core": "^4.6.0",
+    "@types/json-bigint": "^1.0.4",
+    "@types/node": "^22.0.0",
+    "@types/qrcode": "^1.5.5",
+    "esbuild": "^0.23.1",
+    "koishi": "^4.18.11",
+    "tsx": "^4.16.2",
+    "typescript": "^5.6.2",
+    "vue": "^3.5.12"
+  }
+}

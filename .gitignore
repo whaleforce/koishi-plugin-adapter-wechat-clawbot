@@ -1,0 +1,7 @@
+node_modules/
+lib/
+dist/
+*.tgz
+tests/.tmp-*.cjs
+*.log
+.DS_Store
